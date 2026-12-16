@@ -1,0 +1,345 @@
+
+/* FONDO GENERAL */
+.pagina-principal {
+  min-height: 100vh;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 12% 15%,
+      rgba(244, 210, 190, 0.55),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 88% 45%,
+      rgba(232, 204, 181, 0.45),
+      transparent 40%
+    ),
+    linear-gradient(
+      135deg,
+      #FBF6ED,
+      #F8E9DC,
+      #F5E6D9
+    );
+}
+
+/* BIENVENIDA */
+.principal {
+  padding: 75px 7%;
+  background:
+    radial-gradient(
+      circle at 15% 50%,
+      rgba(255, 255, 255, 0.55),
+      transparent 40%
+    ),
+    linear-gradient(
+      120deg,
+      rgba(249, 226, 211, 0.65),
+      rgba(251, 246, 233, 0.45)
+    );
+}
+
+.principal-contenido {
+  max-width: 1200px;
+  margin: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 65px;
+}
+
+.principal-ilustracion {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.principal-zorrita {
+  width: 100%;
+  max-width: 400px;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 18px rgba(90, 56, 34, 0.12));
+}
+
+.principal-texto {
+  flex: 1;
+  max-width: 550px;
+}
+
+.principal-etiqueta,
+.seccion-etiqueta {
+  color: #B77B4B;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.principal-texto h1 {
+  color: #603C29;
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.15;
+  margin: 18px 0;
+}
+
+.principal-texto h1 span {
+  display: block;
+  color: #C47748;
+}
+
+.principal-descripcion {
+  color: #795B49;
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 480px;
+  margin-bottom: 30px;
+}
+
+.principal-boton,
+.favoritos-boton,
+.invitacion-boton {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.principal-boton {
+  padding: 14px 24px;
+  color: #FFF9F2;
+  background: linear-gradient(135deg, #C77D4D, #A85E37);
+  box-shadow: 0 6px 15px rgba(168, 94, 55, 0.2);
+}
+
+.principal-boton:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 20px rgba(168, 94, 55, 0.28);
+  color: #FFF9F2;
+}
+
+/* ENCABEZADOS */
+.seccion-encabezado {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 42px;
+}
+
+.seccion-encabezado h2 {
+  color: #603C29;
+  font-size: clamp(27px, 3.5vw, 38px);
+  margin: 12px 0;
+}
+
+.seccion-encabezado > p:last-child {
+  color: #856A56;
+  line-height: 1.7;
+}
+
+/* TORTAS FAVORITAS */
+.favoritos {
+  padding: 75px 7%;
+  background:
+    radial-gradient(
+      ellipse at 80% 20%,
+      rgba(255, 255, 255, 0.65),
+      transparent 45%
+    );
+}
+
+.favoritos-grid {
+  max-width: 1100px;
+  margin: auto;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.favorito-card {
+  overflow: hidden;
+  border-radius: 18px;
+  background: rgba(255, 252, 246, 0.88);
+  border: 1px solid rgba(201, 164, 95, 0.25);
+  box-shadow: 0 8px 25px rgba(90, 56, 34, 0.09);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.favorito-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 13px 28px rgba(90, 56, 34, 0.15);
+}
+
+.favorito-card img {
+  width: 100%;
+  height: 245px;
+  object-fit: cover;
+  display: block;
+}
+
+.favorito-info {
+  padding: 20px;
+}
+
+.favorito-info h3 {
+  color: #603C29;
+  font-size: 20px;
+  margin: 0 0 10px;
+}
+
+.favorito-info p {
+  color: #92735C;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.favorito-info span {
+  color: #B76D3D;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.favoritos-boton {
+  display: table;
+  margin: 38px auto 0;
+  padding: 13px 24px;
+  color: #754A2D;
+  border: 1px solid #C9A45F;
+  background: rgba(255, 249, 237, 0.75);
+}
+
+.favoritos-boton:hover {
+  background: #C9A45F;
+  color: white;
+}
+
+/* INVITACIÓN A PERSONALIZAR */
+.invitacion {
+  padding: 65px 7%;
+}
+
+.invitacion-contenido {
+  max-width: 1100px;
+  margin: auto;
+  padding: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+
+  border: 1px solid rgba(201, 164, 95, 0.35);
+  border-radius: 22px;
+
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(255, 255, 255, 0.65),
+      transparent 45%
+    ),
+    linear-gradient(
+      120deg,
+      #F6E1D2,
+      #F9EBDD,
+      #F2DDC9
+    );
+
+  box-shadow: 0 10px 28px rgba(90, 56, 34, 0.08);
+}
+
+.invitacion-contenido h2 {
+  color: #603C29;
+  font-size: clamp(25px, 3vw, 34px);
+  margin: 12px 0;
+}
+
+.invitacion-contenido p:last-child {
+  color: #795B49;
+  line-height: 1.7;
+  max-width: 600px;
+}
+
+.invitacion-boton {
+  flex-shrink: 0;
+  padding: 15px 22px;
+  color: white;
+  background: linear-gradient(135deg, #C77D4D, #A85E37);
+  box-shadow: 0 5px 14px rgba(168, 94, 55, 0.18);
+}
+
+.invitacion-boton:hover {
+  transform: translateY(-3px);
+  color: white;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .principal {
+    padding: 55px 6%;
+  }
+
+  .principal-contenido {
+    gap: 30px;
+  }
+
+  .principal-zorrita {
+    max-width: 320px;
+  }
+
+  .favoritos-grid {
+    gap: 18px;
+  }
+
+  .favorito-card img {
+    height: 210px;
+  }
+
+  .invitacion-contenido {
+    padding: 32px;
+  }
+}
+
+/* CELULAR */
+@media (max-width: 650px) {
+  .principal {
+    padding: 45px 7%;
+  }
+
+  .principal-contenido {
+    flex-direction: column;
+    text-align: center;
+    gap: 25px;
+  }
+
+  .principal-zorrita {
+    max-width: 260px;
+  }
+
+  .principal-descripcion {
+    font-size: 15px;
+  }
+
+  .favoritos {
+    padding: 55px 7%;
+  }
+
+  .favoritos-grid {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+  }
+
+  .favorito-card img {
+    height: 250px;
+  }
+
+  .invitacion {
+    padding: 45px 6%;
+  }
+
+  .invitacion-contenido {
+    flex-direction: column;
+    text-align: center;
+    padding: 28px 22px;
+  }
+}

@@ -1,0 +1,477 @@
+.cuenta-pagina {
+  min-height: calc(100vh - 88px);
+  padding: 48px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FBF6E9;
+}
+
+.cuenta-contenedor {
+  width: min(1080px, 100%);
+  min-height: 650px;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  overflow: hidden;
+  background: #FFFCF5;
+  border: 1px solid #E8D8BF;
+  border-radius: 24px;
+  box-shadow: 0 18px 50px rgba(90, 56, 34, 0.10);
+}
+
+.cuenta-decoracion {
+  position: relative;
+  min-height: 100%;
+  padding: 58px 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+  color: #FFF9EF;
+  background: linear-gradient(145deg, #A96842 0%, #78452F 58%, #5A382A 100%);
+}
+
+.cuenta-decoracion::before,
+.cuenta-decoracion::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(255, 245, 225, 0.18);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.cuenta-decoracion::before {
+  width: 340px;
+  height: 340px;
+  right: -160px;
+  top: -100px;
+}
+
+.cuenta-decoracion::after {
+  width: 260px;
+  height: 260px;
+  left: -150px;
+  bottom: -100px;
+}
+
+.cuenta-etiqueta {
+  position: relative;
+  z-index: 1;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  font-weight: 700;
+  color: #F3DDBA;
+}
+
+.cuenta-decoracion h1 {
+  position: relative;
+  z-index: 1;
+  margin: 24px 0 15px;
+  color: #FFF9EF;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1.12;
+  font-weight: 500;
+}
+
+.cuenta-decoracion p {
+  position: relative;
+  z-index: 1;
+  max-width: 340px;
+  margin: 0;
+  color: #F2E4D2;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.cuenta-ilustracion {
+  position: relative;
+  z-index: 1;
+  width: 190px;
+  height: 190px;
+  margin: 36px auto 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 245, 225, 0.35);
+  border-radius: 50%;
+  background: rgba(255, 248, 235, 0.10);
+  font-size: 88px;
+  box-shadow: 0 12px 35px rgba(45, 22, 12, 0.12);
+}
+
+.cuenta-frase {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  color: #F3DDBA;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  font-style: italic;
+}
+
+.cuenta-formulario-lado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 58px;
+}
+
+.cuenta-formulario-caja {
+  width: min(410px, 100%);
+}
+
+.cuenta-mini-titulo {
+  color: #B47B50;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.cuenta-formulario-caja h2 {
+  margin: 9px 0 7px;
+  color: #5A3822;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 35px;
+  font-weight: 500;
+}
+
+.cuenta-descripcion {
+  margin: 0 0 27px;
+  color: #8A7969;
+  font-size: 14px;
+}
+
+.cuenta-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cuenta-formulario > label:not(.cuenta-recordarme):not(.cuenta-terminos) {
+  margin-top: 7px;
+  color: #68472F;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cuenta-formulario input:not([type="checkbox"]) {
+  width: 100%;
+  min-height: 47px;
+  padding: 0 14px;
+  color: #513A2B;
+  background: #FFFEFB;
+  border: 1px solid #E5D5C0;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.cuenta-formulario input:not([type="checkbox"]):focus {
+  border-color: #B77B4B;
+  box-shadow: 0 0 0 3px rgba(183, 123, 75, 0.13);
+}
+
+.cuenta-formulario input::placeholder {
+  color: #B6A99A;
+}
+
+.cuenta-campo-contrasena {
+  position: relative;
+}
+
+.cuenta-campo-contrasena input {
+  padding-right: 65px !important;
+}
+
+.cuenta-campo-contrasena button {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  padding: 5px;
+  color: #A36D43;
+  background: transparent;
+  border: 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cuenta-opciones {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 5px 0 9px;
+  font-size: 12px;
+}
+
+.cuenta-recordarme,
+.cuenta-terminos {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #806D5C;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.cuenta-recordarme input,
+.cuenta-terminos input {
+  accent-color: #A96842;
+}
+
+.cuenta-enlace-inactivo {
+  color: #A36D43;
+  font-size: 12px;
+}
+
+.cuenta-boton-principal {
+  min-height: 49px;
+  margin-top: 8px;
+  color: #FFF9EF;
+  background: linear-gradient(110deg, #A96842, #875333);
+  border: 1px solid #925A38;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 6px 14px rgba(137, 83, 49, 0.17);
+  transition: transform .2s, box-shadow .2s, filter .2s;
+}
+
+.cuenta-boton-principal:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 9px 18px rgba(137, 83, 49, 0.22);
+}
+
+.cuenta-cambio-pagina {
+  margin: 25px 0 12px;
+  color: #887766;
+  text-align: center;
+  font-size: 13px;
+}
+
+.cuenta-cambio-pagina a {
+  color: #A96842;
+  font-weight: 700;
+}
+
+.cuenta-cambio-pagina a:hover,
+.cuenta-volver:hover {
+  text-decoration: underline;
+}
+
+.cuenta-volver {
+  display: block;
+  color: #9A826B;
+  text-align: center;
+  font-size: 12px;
+}
+
+.cuenta-mensaje {
+  margin: 15px 0 0;
+  padding: 11px 13px;
+  color: #76502F;
+  background: #F8EEDC;
+  border: 1px solid #E8D4B5;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.cuenta-contenedor-registro {
+  min-height: 760px;
+}
+
+.cuenta-formulario-registro {
+  padding: 8px 0;
+}
+
+.cuenta-formulario-registro .cuenta-descripcion {
+  margin-bottom: 15px;
+}
+
+.cuenta-formulario-registro .cuenta-formulario {
+  gap: 7px;
+}
+
+.cuenta-formulario-registro .cuenta-formulario > label:not(.cuenta-terminos) {
+  margin-top: 5px;
+}
+
+.cuenta-formulario-registro .cuenta-formulario input:not([type="checkbox"]) {
+  min-height: 42px;
+}
+
+.cuenta-terminos {
+  margin: 8px 0 3px;
+}
+
+.cuenta-fortaleza {
+  margin: -2px 0 3px;
+}
+
+.cuenta-fortaleza-barra {
+  height: 5px;
+  margin-bottom: 5px;
+  overflow: hidden;
+  background: #EDE3D5;
+  border-radius: 10px;
+}
+
+.cuenta-fortaleza-barra span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transition: width .2s;
+}
+
+.cuenta-fortaleza-barra.debil span { width: 25%; background: #B95C4C; }
+.cuenta-fortaleza-barra.media span { width: 65%; background: #D29A4A; }
+.cuenta-fortaleza-barra.fuerte span { width: 100%; background: #6D9B69; }
+
+.cuenta-fortaleza small {
+  color: #8A7969;
+  font-size: 11px;
+}
+
+.cuenta-fortaleza strong {
+  color: #795235;
+}
+
+@media (max-width: 800px) {
+  .cuenta-pagina {
+    min-height: calc(100vh - 76px);
+    padding: 28px 16px;
+  }
+
+  .cuenta-contenedor {
+    max-width: 560px;
+    grid-template-columns: 1fr;
+  }
+
+  .cuenta-decoracion {
+    min-height: auto;
+    padding: 35px 30px 30px;
+    text-align: center;
+    align-items: center;
+  }
+
+  .cuenta-decoracion h1 {
+    margin: 14px 0 10px;
+    font-size: 34px;
+  }
+
+  .cuenta-decoracion p {
+    font-size: 13px;
+  }
+
+  .cuenta-ilustracion {
+    width: 105px;
+    height: 105px;
+    margin: 20px auto 13px;
+    font-size: 52px;
+  }
+
+  .cuenta-frase {
+    font-size: 14px;
+  }
+
+  .cuenta-formulario-lado {
+    padding: 35px 28px 40px;
+  }
+
+  .cuenta-contenedor-registro {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .cuenta-pagina { padding: 18px 10px; }
+  .cuenta-decoracion { padding: 28px 20px 24px; }
+  .cuenta-formulario-lado { padding: 30px 20px; }
+  .cuenta-formulario-caja h2 { font-size: 30px; }
+  .cuenta-opciones { align-items: flex-start; flex-direction: column; }
+}
+
+.cuenta-captcha-fila {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.cuenta-btn-refrescar {
+  padding: 0 12px;
+  min-height: 47px;
+  border: 1px solid #E5D5C0;
+  border-radius: 10px;
+  background: #F7EBDD;
+  color: #754A2D;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cuenta-btn-link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: #A96842;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cuenta-btn-link:hover {
+  text-decoration: underline;
+}
+
+.cuenta-boton-principal:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cuenta-campo-contrasena button,
+.cuenta-boton-principal,
+.cuenta-btn-refrescar,
+.cuenta-btn-link {
+  cursor: pointer;
+}
+
+.cuenta-captcha-fila {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.cuenta-btn-refrescar {
+  padding: 0 12px;
+  min-height: 47px;
+  border: 1px solid #E5D5C0;
+  border-radius: 10px;
+  background: #F7EBDD;
+  color: #754A2D;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cuenta-btn-link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: #A96842;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cuenta-btn-link:hover {
+  text-decoration: underline;
+}
+
+.cuenta-boton-principal:disabled,
+.cuenta-btn-refrescar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

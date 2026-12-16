@@ -1,0 +1,156 @@
+.log-seccion {
+  max-width: 1200px;
+  margin: 40px auto 0;
+  padding: 24px;
+  background: #FFFCF5;
+  border: 1px solid #E5D4BC;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(90, 56, 34, 0.06);
+  color: #5A3822;
+}
+
+.log-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.log-etiqueta {
+  margin: 0 0 6px;
+  color: #B77B4B;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.log-cabecera h2 {
+  margin: 0 0 4px;
+  color: #603C29;
+  font-size: 20px;
+}
+
+.log-cabecera p {
+  margin: 0;
+  color: #856A56;
+  font-size: 13px;
+}
+
+.log-controles-sesion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.log-controles-sesion input {
+  padding: 9px 12px;
+  border: 1px solid #DFC9AC;
+  border-radius: 9px;
+  background: #FFFDF9;
+  color: #513A2B;
+  font-size: 13px;
+}
+
+.log-btn-salida {
+  padding: 9px 14px;
+  color: #FFF9EF;
+  background: #754A2D;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.log-btn-limpiar {
+  padding: 9px 12px;
+  color: #754A2D;
+  background: #F3E5D2;
+  border: 1px solid #D8BC98;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.log-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.log-filtros button {
+  padding: 6px 12px;
+  font-size: 12px;
+  color: #754A2D;
+  background: #F7EBDD;
+  border: 1px solid #DEC4A4;
+  border-radius: 20px;
+  text-transform: capitalize;
+}
+
+.log-filtros button.activo {
+  color: #FFFDF8;
+  background: #B77B4B;
+  border-color: #B77B4B;
+}
+
+.log-vacio {
+  margin: 0;
+  padding: 18px;
+  text-align: center;
+  color: #856A56;
+  font-size: 13px;
+  background: #FBF6E9;
+  border-radius: 10px;
+}
+
+.log-tabla-scroll {
+  overflow-x: auto;
+}
+
+.log-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.log-tabla th,
+.log-tabla td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #EFE2D0;
+}
+
+.log-tabla th {
+  color: #754A2D;
+  background: #F9EFE1;
+}
+
+.log-badge {
+  padding: 3px 9px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ev-ingreso {
+  color: #2E6B43;
+  background: #E4F4E9;
+}
+
+.ev-salida {
+  color: #5A4B3C;
+  background: #EFE6D8;
+}
+
+.ev-intento_fallido {
+  color: #9C4339;
+  background: #FBE8E6;
+}
+
+.ev-bloqueo_temporal {
+  color: #8A4B08;
+  background: #FDEAC8;
+}

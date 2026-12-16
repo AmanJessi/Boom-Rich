@@ -1,0 +1,317 @@
+.gestion-pagina {
+  min-height: 85vh;
+  padding: 45px 6% 70px;
+  color: #5A3822;
+  background: #FBF6E9;
+}
+
+.gestion-encabezado {
+  max-width: 1200px;
+  margin: 0 auto 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.gestion-etiqueta {
+  margin: 0 0 6px;
+  color: #B77B4B;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.gestion-encabezado h1 {
+  margin: 0 0 6px;
+  color: #603C29;
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 3.5vw, 40px);
+}
+
+.gestion-encabezado p {
+  margin: 0;
+  color: #856A56;
+  font-size: 14px;
+}
+
+.gestion-btn-pdf {
+  padding: 13px 20px;
+  color: #FFF9F2;
+  background: linear-gradient(135deg, #C77D4D, #A85E37);
+  border: 1px solid #C9A45F;
+  border-radius: 11px;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(168, 94, 55, 0.2);
+}
+
+.gestion-resumen-grid {
+  max-width: 1200px;
+  margin: 0 auto 30px;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 24px;
+}
+
+.gestion-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.gestion-kpi,
+.gestion-grafico-card,
+.gestion-form,
+.gestion-tabla-contenedor {
+  padding: 22px;
+  background: #FFFCF5;
+  border: 1px solid #E5D4BC;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(90, 56, 34, 0.06);
+}
+
+.gestion-kpi {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.gestion-kpi span {
+  color: #8A7461;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.gestion-kpi strong {
+  color: #A85E37;
+  font-size: 24px;
+}
+
+.gestion-grafico-card h2,
+.gestion-form h2,
+.gestion-tabla-barra h2 {
+  margin: 0 0 16px;
+  color: #603C29;
+  font-size: 18px;
+}
+
+.gestion-barras {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.gestion-barra-fila {
+  display: grid;
+  grid-template-columns: 95px 1fr 28px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.gestion-barra-pista {
+  height: 12px;
+  background: #F1E3CE;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.gestion-barra-relleno {
+  height: 100%;
+  background: linear-gradient(90deg, #C77D4D, #A85E37);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.gestion-crud-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.gestion-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gestion-form label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #68472F;
+}
+
+.gestion-form input,
+.gestion-form select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #DFC9AC;
+  border-radius: 9px;
+  background: #FFFDF9;
+  color: #513A2B;
+}
+
+.gestion-fila-doble {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.gestion-form-botones {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.gestion-btn-guardar {
+  flex: 1;
+  padding: 12px;
+  color: #FFF9EF;
+  background: #754A2D;
+  border: none;
+  border-radius: 9px;
+  font-weight: 700;
+}
+
+.gestion-btn-cancelar {
+  padding: 12px 14px;
+  color: #754A2D;
+  background: #F3E5D2;
+  border: 1px solid #D8BC98;
+  border-radius: 9px;
+}
+
+.gestion-mensaje {
+  margin: 6px 0 0;
+  padding: 9px 11px;
+  font-size: 12px;
+  color: #34734A;
+  background: #EDF7F0;
+  border-radius: 8px;
+}
+
+.gestion-tabla-barra {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.gestion-tabla-barra h2 {
+  margin: 0;
+}
+
+.gestion-filtros {
+  display: flex;
+  gap: 6px;
+}
+
+.gestion-filtros button {
+  padding: 6px 12px;
+  font-size: 12px;
+  color: #754A2D;
+  background: #F7EBDD;
+  border: 1px solid #DEC4A4;
+  border-radius: 20px;
+}
+
+.gestion-filtros button.activo {
+  color: #FFFDF8;
+  background: #B77B4B;
+  border-color: #B77B4B;
+}
+
+.gestion-tabla-scroll {
+  overflow-x: auto;
+}
+
+.gestion-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.gestion-tabla th,
+.gestion-tabla td {
+  padding: 11px 10px;
+  text-align: left;
+  border-bottom: 1px solid #EFE2D0;
+}
+
+.gestion-tabla th {
+  color: #754A2D;
+  background: #F9EFE1;
+}
+
+.fila-inactiva {
+  opacity: 0.6;
+}
+
+.estado-badge {
+  padding: 4px 9px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.estado-badge.activo {
+  color: #2E6B43;
+  background: #E4F4E9;
+}
+
+.estado-badge.inactivo {
+  color: #9C4339;
+  background: #FBE8E6;
+}
+
+.gestion-acciones {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-editar,
+.btn-baja,
+.btn-alta {
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+}
+
+.btn-editar {
+  color: #603C29;
+  background: #F5E6D3;
+  border-color: #D8B994;
+}
+
+.btn-baja {
+  color: #9C4339;
+  background: #FDECEA;
+  border-color: #E7B8B2;
+}
+
+.btn-alta {
+  color: #2E6B43;
+  background: #E8F6EC;
+  border-color: #B4DEC1;
+}
+
+@media (max-width: 920px) {
+  .gestion-resumen-grid,
+  .gestion-crud-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .gestion-kpis {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,261 @@
+/* Página Contáctanos de Dulce Momento con la paleta de Boom Rich */
+.dm-contacto { 
+    color: #331A05; 
+    background: #FBF6E9; 
+    line-height: 1.6; 
+}
+.dm-contacto a { 
+    text-decoration: none; 
+}
+.dm-contacto-banner { 
+    min-height: 300px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    text-align: center; 
+    padding: 50px 20px 70px; 
+    background: linear-gradient(rgba(51,26,5,.74), rgba(51,26,5,.62)), url("../../assets/catalogo.jpg") center 55%/cover no-repeat; 
+}
+.dm-contacto-banner-contenido { 
+    max-width: 700px; 
+    color: #FBF6E9; 
+}
+.dm-contacto-etiqueta { 
+    color: #D8B27A; 
+    font-size: 12px; 
+    letter-spacing: 3px; 
+    font-weight: bold; 
+    margin: 0 0 12px; 
+}
+.dm-contacto-banner h1 { 
+    font-family: "Great Vibes"; 
+    font-size: clamp(42px, 5vw, 68px); 
+    line-height: 1.2; 
+    margin: 0 0 15px; 
+    font-weight: normal; 
+}
+.dm-contacto-banner-contenido > p:last-child { 
+    font-size: 15px; 
+}
+.dm-contacto-contenedor { 
+    width: 88%; 
+    max-width: 1250px; 
+    margin: 0 auto; 
+    padding: 65px 0 75px; 
+    display: grid; 
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); 
+    gap: 45px; 
+    align-items: start; }
+.dm-contacto-informacion, .dm-contacto-formulario { 
+    min-width: 0; 
+}
+.dm-contacto-tarjetas { 
+    display: grid; 
+    grid-template-columns: repeat(2, minmax(0, 1fr)); 
+    gap: 18px; 
+    margin-bottom: 24px; 
+}
+.dm-contacto-tarjeta { 
+    min-height: 145px; 
+    padding: 22px 12px; 
+    background: #FFF0D2; 
+    border: 2px solid #D8B27A; 
+    border-radius: 8px; 
+    text-align: center; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center; 
+    overflow-wrap: anywhere; 
+    transition: transform .25s, box-shadow .25s; 
+}
+.dm-contacto-tarjeta:hover { 
+    transform: translateY(-3px); 
+    box-shadow: 0 8px 22px #331A0518; }
+.dm-contacto-icono { 
+    font-size: 30px; 
+    line-height: 1.2; 
+    color: #6A3E22; 
+    margin-bottom: 10px; 
+}
+.dm-contacto-tarjeta h3 { 
+    font-size: 16px; 
+    margin: 0 0 5px; 
+}
+.dm-contacto-tarjeta p, .dm-contacto-tarjeta a { 
+    color: #766B5D; 
+    font-size: 13px; 
+    margin: 0; }
+.dm-contacto-tarjeta a { 
+    color: #6A3E22; 
+    font-weight: bold; 
+    text-decoration: underline; 
+}
+.dm-contacto-mapa { 
+    width: 100%; 
+    height: 245px; 
+    overflow: hidden; 
+    border-radius: 8px; 
+    border: 2px solid #D8B27A; 
+}
+.dm-contacto-mapa iframe { 
+    width: 100%; 
+    height: 100%; 
+    border: 0; 
+}
+.dm-contacto-nota-mapa { 
+    font-size: 12px; 
+    color: #766B5D;
+    margin-top: 10px; 
+}
+.dm-contacto-formulario h2 { 
+    font-family: "Great Vibes"; 
+    color: #6A3E22; 
+    font-size: 42px; 
+    font-weight: normal; 
+    margin: 0 0 10px; 
+}
+.dm-contacto-descripcion { 
+    color: #766B5D; 
+    font-size: 14px; 
+    margin: 0 0 30px; 
+}
+.dm-contacto-campo { 
+    margin-bottom: 20px; 
+}
+.dm-contacto-campo label { 
+    display: block; 
+    color: #331A05; 
+    font-size: 13px; 
+    font-weight: bold; 
+    margin-bottom: 8px; 
+}
+.dm-contacto-campo input, .dm-contacto-campo textarea { 
+    display: block; 
+    width: 100%; 
+    padding: 13px 15px; 
+    color: #331A05; 
+    background: #fff; 
+    border: 1px solid #D8B27A; 
+    border-radius: 7px; 
+    outline: none; 
+    transition: border-color .2s, box-shadow .2s; 
+}
+.dm-contacto-campo input { 
+    height: 48px; 
+}
+.dm-contacto-campo textarea { 
+    min-height: 145px; 
+    resize: vertical; 
+}
+.dm-contacto-campo input:focus, .dm-contacto-campo textarea:focus { 
+    border-color: #B6824E; 
+    box-shadow: 0 0 0 3px #B6824E30; 
+}
+.dm-contacto-campo input::placeholder, .dm-contacto-campo textarea::placeholder { 
+    color: #A89A88; 
+    font-size: 13px; 
+}
+.dm-contacto-boton { 
+    width: 100%; 
+    padding: 15px; 
+    border: 1px solid #D8B27A; 
+    border-radius: 6px; 
+    background: #331A05; 
+    color: #FBF6E9; 
+    cursor: pointer; 
+    transition: background .25s, transform .25s; 
+}
+.dm-contacto-boton:hover { 
+    background: #6A3E22; 
+    transform: translateY(-2px); 
+}
+.dm-contacto-respuesta { 
+    margin-top: 15px; 
+    font-size: 14px; 
+    color: #34734A; 
+}
+.dm-contacto-pie {    
+    background: #331A05; 
+    color: #FBF6E9; 
+    padding: 45px 6% 20px; 
+}
+.dm-contacto-pie-contenido { 
+    max-width: 1250px; 
+    margin: 0 auto; 
+    display: grid; 
+    grid-template-columns: 1.4fr 1fr 1fr 1.3fr; gap: 30px; 
+}
+.dm-contacto-logo-pie { 
+    display: inline-block; 
+    color: #D8B27A; 
+    font-family: "Great Vibes"; 
+    font-size: 27px; 
+    margin-bottom: 15px; 
+}
+.dm-contacto-pie-marca p { 
+    max-width: 270px; 
+}
+.dm-contacto-pie p, .dm-contacto-pie-columna a { 
+    color: #E6D9C3; 
+    font-size: 13px; 
+}
+.dm-contacto-pie-columna { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: flex-start; 
+    gap: 10px; 
+}
+.dm-contacto-pie-columna h3 { 
+    color: #D8B27A; 
+    font-size: 15px; 
+    margin: 0 0 8px; 
+}
+.dm-contacto-pie-columna a:hover { 
+    color: #FF7A00; 
+}
+.dm-contacto-copyright { 
+    max-width: 1250px; 
+    margin: 35px auto 0; 
+    padding-top: 20px; 
+    text-align: center; 
+    border-top: 1px solid #765D43; 
+}
+@media (max-width: 950px) {
+    .dm-contacto-contenedor { 
+        width: 90%; 
+        gap: 30px; 
+    } 
+    .dm-contacto-pie-contenido { 
+        grid-template-columns: repeat(2, minmax(0, 1fr)); 
+    } 
+}
+@media (max-width: 650px) { 
+    .dm-contacto-banner { 
+        min-height: 260px; 
+        padding: 40px 20px 60px; 
+    } 
+    .dm-contacto-contenedor { 
+        grid-template-columns: 1fr; 
+        width: 90%; padding: 40px 0; gap: 45px; 
+    } 
+    .dm-contacto-tarjetas { 
+        gap: 12px; 
+    } 
+    .dm-contacto-tarjeta { 
+        min-height: 135px; 
+        padding: 15px 8px; 
+    } 
+    .dm-contacto-formulario h2 { 
+        font-size: 36px; 
+    } 
+    .dm-contacto-pie-contenido { 
+        grid-template-columns: 1fr 1fr; 
+        gap: 30px 20px; 
+    } 
+}
+@media (max-width: 380px) { 
+    .dm-contacto-pie-contenido { 
+        grid-template-columns: 1fr; 
+    } 
+}

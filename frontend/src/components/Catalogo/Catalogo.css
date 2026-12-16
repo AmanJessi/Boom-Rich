@@ -1,0 +1,497 @@
+
+/* =================================
+   SECCIÓN GENERAL
+================================= */
+
+.catalogo {
+  width: 100%;
+  min-height: 100vh;
+  color: #5A3822;
+  background: #FFF0D2;
+}
+
+/* =================================
+   PORTADA
+================================= */
+
+.catalogo-portada {
+  min-height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+
+  background:
+    linear-gradient(
+      rgba(51, 26, 5, 0.30),
+      rgba(51, 26, 5, 0.45)
+    ),
+    url("../../assets/catalogo.jpg");
+
+  background-size: cover;
+  background-position: center 45%;
+  background-repeat: no-repeat;
+}
+
+.catalogo-portada-texto {
+  text-align: center;
+  color: #FBF6E9;
+}
+
+.catalogo-portada-texto p {
+  font-size: 14px;
+  letter-spacing: 4px;
+  margin-bottom: 12px;
+}
+
+.catalogo-portada-texto h1 {
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(42px, 5vw, 68px);
+  font-weight: normal;
+  margin: 0 0 12px;
+}
+
+.catalogo-portada-texto span {
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+/* =================================
+   CONTENIDO
+================================= */
+
+.catalogo-contenido {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 65px 35px;
+}
+
+/* =================================
+   ENCABEZADO
+================================= */
+
+.catalogo-encabezado {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.catalogo-etiqueta {
+  color: #A96843;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.catalogo-encabezado h2 {
+  color: #5A3822;
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 3vw, 34px);
+  margin: 0 0 15px;
+}
+
+.catalogo-descripcion {
+  max-width: 680px;
+  margin: 0 auto;
+  color: #80664F;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* =================================
+   BUSCADOR
+================================= */
+
+.catalogo-busqueda {
+  width: 100%;
+  max-width: 580px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 auto 25px;
+  padding: 0 18px;
+
+  background: #FFFCF5;
+  border: 1px solid #D8B98C;
+  border-radius: 12px;
+
+  box-shadow: 0 4px 12px rgba(90, 56, 34, 0.06);
+  transition: all 0.3s ease;
+}
+
+.catalogo-busqueda:focus-within {
+  border-color: #B77B4B;
+  box-shadow: 0 0 0 3px rgba(183, 123, 75, 0.12);
+}
+
+.busqueda-icono {
+  color: #A96843;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.catalogo-busqueda input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  color: #5A3822;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 15px;
+}
+
+.catalogo-busqueda input::placeholder {
+  color: #B29D89;
+}
+
+.busqueda-limpiar {
+  width: 27px;
+  height: 27px;
+  color: #947761;
+  background: #F5EBDD;
+  border: none;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* =================================
+   FILTROS DE CATEGORÍA
+================================= */
+
+.catalogo-filtros {
+  max-width: 750px;
+  margin: 0 auto 22px;
+  text-align: center;
+}
+
+.filtros-titulo {
+  display: block;
+  margin-bottom: 13px;
+  color: #754A2D;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.filtros-botones {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filtro-boton {
+  padding: 9px 21px;
+  color: #805D43;
+  background: #F9E7CE;
+  border: 1px solid #D8B98C;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filtro-boton:hover {
+  color: #A85E37;
+  background: #F3DDBE;
+  transform: translateY(-2px);
+}
+
+.filtro-boton.activo {
+  color: #FFFDF8;
+  background: #B77B4B;
+  border-color: #B77B4B;
+  box-shadow: 0 3px 9px rgba(90, 56, 34, 0.13);
+}
+
+/* =================================
+   CONTADOR DE RESULTADOS
+================================= */
+
+.catalogo-resultados {
+  max-width: 1150px;
+  margin: 30px auto 22px;
+}
+
+.catalogo-resultados p {
+  margin: 0;
+  color: #947761;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* =================================
+   CUADRÍCULA DE TORTAS
+================================= */
+
+.catalogo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 35px 25px;
+}
+
+/* =================================
+   TARJETAS
+================================= */
+
+.torta-tarjeta {
+  background-color: #D8B27A;
+  border: 3px solid #B6824E;
+  border-radius: 10px;
+  overflow: hidden;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.torta-tarjeta:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(51, 26, 5, 0.12);
+}
+
+/* =================================
+   FOTOGRAFÍAS
+================================= */
+
+.torta-imagen-contenedor {
+  position: relative;
+  width: 100%;
+  height: 245px;
+  overflow: hidden;
+  background-color: #B6824E;
+}
+
+.torta-imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.torta-tarjeta:hover .torta-imagen {
+  transform: scale(1.04);
+}
+
+.torta-categoria {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  padding: 7px 13px;
+
+  color: #754A2D;
+  background: rgba(255, 249, 237, 0.94);
+  border: 1px solid #D8B98C;
+  border-radius: 20px;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* =================================
+   INFORMACIÓN
+================================= */
+
+.torta-informacion {
+  padding: 24px 22px;
+}
+
+.torta-informacion h3 {
+  font-size: 21px;
+  margin: 0 0 12px;
+  color: #6A3E22;
+}
+
+.torta-tamano {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #6A3E22;
+  margin-bottom: 18px;
+}
+
+.torta-precio {
+  font-size: 24px;
+  font-weight: bold;
+  color: #6A3E22;
+  margin: 0 0 20px;
+}
+
+/* =================================
+   BOTÓN AGREGAR AL CARRITO
+================================= */
+
+.torta-agregar-carrito {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 13px 10px;
+
+  color: white;
+  background: linear-gradient(135deg, #C77D4D, #A85E37);
+  border: 1px solid #C9A45F;
+  border-radius: 10px;
+
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.torta-agregar-carrito:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 13px rgba(168, 94, 55, 0.2);
+}
+
+/* =================================
+   BOTÓN VER PRODUCTO
+================================= */
+
+.torta-ver-detalle {
+  display: block;
+  margin-top: 10px;
+  padding: 12px 10px;
+
+  text-align: center;
+  text-decoration: none;
+
+  color: #754A2D;
+  background: rgba(255, 249, 237, 0.12);
+  border: 1px solid #C9A45F;
+  border-radius: 10px;
+
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.torta-ver-detalle:hover {
+  color: white;
+  background: #B77B4B;
+}
+
+/* =================================
+   SIN RESULTADOS
+================================= */
+
+.catalogo-vacio {
+  padding: 55px 20px;
+  text-align: center;
+  background: rgba(255, 252, 244, 0.7);
+  border: 1px solid #E5D1B8;
+  border-radius: 15px;
+}
+
+.catalogo-vacio span {
+  font-size: 45px;
+}
+
+.catalogo-vacio h3 {
+  color: #754A2D;
+  margin: 12px 0;
+}
+
+.catalogo-vacio p {
+  color: #947761;
+  font-size: 14px;
+}
+
+.catalogo-vacio button {
+  margin-top: 12px;
+  padding: 11px 18px;
+  color: white;
+  background: #B77B4B;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+/* =================================
+   AVISO
+================================= */
+
+.catalogo-nota {
+  margin-top: 45px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #766B5D;
+}
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 950px) {
+  .catalogo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .catalogo-portada {
+    min-height: 320px;
+  }
+
+  .catalogo-contenido {
+    padding: 60px 25px;
+  }
+}
+
+/* =================================
+   CELULARES
+================================= */
+
+@media (max-width: 600px) {
+  .catalogo-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .catalogo-portada {
+    min-height: 260px;
+    background-position: center;
+  }
+
+  .catalogo-portada-texto p {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .catalogo-portada-texto span {
+    font-size: 13px;
+  }
+
+  .catalogo-contenido {
+    padding: 45px 18px;
+  }
+
+  .catalogo-encabezado {
+    margin-bottom: 30px;
+  }
+
+  .catalogo-descripcion {
+    font-size: 14px;
+  }
+
+  .catalogo-busqueda {
+    height: 50px;
+  }
+
+  .filtros-botones {
+    gap: 8px;
+  }
+
+  .filtro-boton {
+    padding: 8px 15px;
+  }
+
+  .torta-imagen-contenedor {
+    height: 260px;
+  }
+
+  .torta-informacion {
+    padding: 22px 18px;
+  }
+}
