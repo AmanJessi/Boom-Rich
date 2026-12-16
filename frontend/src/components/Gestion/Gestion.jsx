@@ -5,6 +5,16 @@ import { API_BASE } from "../../config/api";
 import { tortas as tortasLocales } from "../../data/tortas";
 import "./Gestion.css";
 
+const CATEGORIAS_VALIDAS = [
+  "Frutales",
+  "Chocolate",
+  "Oreo",
+  "Especiales",
+  "Clásicas",
+];
+
+const TAMANOS_VALIDOS = ["Pequeña", "Mediana", "Grande"];
+
 const formularioVacio = {
   nombre: "",
   categoria: "Frutales",
@@ -14,23 +24,81 @@ const formularioVacio = {
   detalles: "",
 };
 
+function obtenerTokenAdmin() {
+  return localStorage.getItem("boom-rich-token") || "";
+}
+
 function headersAdmin(conJson = false) {
-  const token = localStorage.getItem("boom-rich-token");
+  const token = obtenerTokenAdmin();
   return {
     ...(conJson ? { "Content-Type": "application/json" } : {}),
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
 }
 
-function normalizarTorta(t) {
+function normalizarTorta(t, indice = 0) {
   const imagenPorDefecto =
     t.imagen || tortasLocales[0]?.imagen || "/src/assets/torta1.jpg";
+  const activoNormalizado =
+    t.activo === undefined || t.activo === null
+      ? true
+      : Boolean(Number(t.activo));
+
   return {
     ...t,
-    precio: Number(t.precio),
-    activo: t.activo === undefined ? true : Boolean(t.activo),
+    id: t.id ?? `local-${indice + 1}`,
+    precio: Number(t.precio) || 0,
+    activo: activoNormalizado,
     imagen: imagenPorDefecto,
   };
+}
+
+function validarFormularioTorta(form) {
+  const nombre = form.nombre.trim();
+  const porciones = form.porciones.trim();
+  const detalles = form.detalles.trim();
+  const precio = Number(form.precio);
+
+  if (!nombre) {
+    return "El nombre de la torta es obligatorio.";
+  }
+  if (nombre.length < 3) {
+    return "El nombre debe tener al menos 3 caracteres.";
+  }
+  if (nombre.length > 80) {
+    return "El nombre no puede superar los 80 caracteres.";
+  }
+  if (/^\d+$/.test(nombre)) {
+    return "El nombre de la torta no puede ser solo números.";
+  }
+
+  if (!CATEGORIAS_VALIDAS.includes(form.categoria)) {
+    return "Selecciona una categoría válida.";
+  }
+
+  if (!TAMANOS_VALIDOS.includes(form.tamano)) {
+    return "Selecciona un tamaño válido.";
+  }
+
+  if (!porciones || porciones.length < 3) {
+    return "Indica las porciones (ej. '20 a 25 personas').";
+  }
+  if (porciones.length > 50) {
+    return "El campo de porciones es demasiado largo.";
+  }
+
+  if (form.precio === "" || !Number.isFinite(precio) || precio <= 0) {
+    return "Ingresa un precio válido mayor a Bs 0.";
+  }
+  if (precio > 10000) {
+    return "El precio no puede superar Bs 10,000.";
+  }
+
+  if (detalles.length > 250) {
+    return "Los detalles no pueden superar los 250 caracteres.";
+  }
+
+  return "";
 }
 
 function Gestion() {
@@ -48,17 +116,23 @@ function Gestion() {
       const resp = await fetch(`${API_BASE}/api/tortas?incluirInactivos=true`, {
         headers: headersAdmin(false),
       });
-      const data = await resp.json().catch(() => []);
+      const data = await resp.json().catch(() => null);
+
       if (!resp.ok || !Array.isArray(data)) {
-        throw new Error(data?.error || "Error al cargar tortas");
+        const detalleError =
+          data?.error || `Error HTTP ${resp.status} al cargar tortas`;
+        throw new Error(detalleError);
       }
-      setListaTortas(data.map(normalizarTorta));
-      if (mensajeOpcional) setMensaje(mensajeOpcional);
-    } catch {
-      setListaTortas(tortasLocales.map(normalizarTorta));
+
+      setListaTortas(data.map((t, i) => normalizarTorta(t, i)));
+      if (mensajeOpcional) {
+        setMensaje(mensajeOpcional);
+      }
+    } catch (err) {
+      setListaTortas(tortasLocales.map((t, i) => normalizarTorta(t, i)));
       setMensaje(
         mensajeOpcional ||
-          "Sin conexión con el API de tortas; mostrando datos locales de respaldo."
+          `Mostrando catálogo local (${err.message}). Si eres admin, verifica tu sesión.`
       );
     } finally {
       setCargando(false);
@@ -113,24 +187,23 @@ function Gestion() {
     e.preventDefault();
     if (enviando) return;
 
-    const nombreLimpio = form.nombre.trim();
-    const precioNum = Number(form.precio);
-
-    if (nombreLimpio.length < 3) {
-      setMensaje("El nombre debe tener al menos 3 caracteres.");
+    if (!obtenerTokenAdmin()) {
+      setMensaje("Debes iniciar sesión como administrador para guardar tortas.");
       return;
     }
-    if (!Number.isFinite(precioNum) || precioNum <= 0) {
-      setMensaje("Ingresa un precio válido mayor a 0.");
+
+    const errorValidacion = validarFormularioTorta(form);
+    if (errorValidacion) {
+      setMensaje(errorValidacion);
       return;
     }
 
     const payload = {
-      nombre: nombreLimpio,
+      nombre: form.nombre.trim(),
       categoria: form.categoria,
       tamano: form.tamano,
-      porciones: form.porciones.trim() || "20 a 25 personas",
-      precio: precioNum,
+      porciones: form.porciones.trim(),
+      precio: Number(form.precio),
       detalles: form.detalles.trim(),
     };
 
@@ -177,9 +250,11 @@ function Gestion() {
     setEditandoId(torta.id);
     setForm({
       nombre: torta.nombre,
-      categoria: torta.categoria,
-      tamano: torta.tamano,
-      porciones: torta.porciones,
+      categoria: CATEGORIAS_VALIDAS.includes(torta.categoria)
+        ? torta.categoria
+        : "Frutales",
+      tamano: TAMANOS_VALIDOS.includes(torta.tamano) ? torta.tamano : "Mediana",
+      porciones: torta.porciones || "20 a 25 personas",
       precio: String(torta.precio),
       detalles: torta.detalles || "",
     });
@@ -193,6 +268,11 @@ function Gestion() {
   }
 
   async function alternarEstadoLogico(torta) {
+    if (!obtenerTokenAdmin()) {
+      setMensaje("Debes iniciar sesión como administrador para cambiar el estado.");
+      return;
+    }
+
     try {
       const resp = await fetch(`${API_BASE}/api/tortas/${torta.id}/estado`, {
         method: "PATCH",
@@ -303,7 +383,7 @@ function Gestion() {
       </section>
 
       <section className="gestion-crud-grid">
-        <form className="gestion-form" onSubmit={manejarSubmit}>
+        <form className="gestion-form" onSubmit={manejarSubmit} noValidate>
           <h2>{editandoId !== null ? "Editar torta" : "Agregar nueva torta"}</h2>
 
           <label htmlFor="g-nombre">Nombre del producto</label>
@@ -315,6 +395,7 @@ function Gestion() {
             value={form.nombre}
             onChange={manejarCambio}
             disabled={enviando}
+            maxLength={80}
             required
           />
 
@@ -328,11 +409,11 @@ function Gestion() {
                 onChange={manejarCambio}
                 disabled={enviando}
               >
-                <option value="Frutales">Frutales</option>
-                <option value="Chocolate">Chocolate</option>
-                <option value="Oreo">Oreo</option>
-                <option value="Especiales">Especiales</option>
-                <option value="Clásicas">Clásicas</option>
+                {CATEGORIAS_VALIDAS.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}
+                  </option>
+                ))}
               </select>
             </div>
 
@@ -345,9 +426,11 @@ function Gestion() {
                 onChange={manejarCambio}
                 disabled={enviando}
               >
-                <option value="Pequeña">Pequeña</option>
-                <option value="Mediana">Mediana</option>
-                <option value="Grande">Grande</option>
+                {TAMANOS_VALIDOS.map((tam) => (
+                  <option key={tam} value={tam}>
+                    {tam}
+                  </option>
+                ))}
               </select>
             </div>
           </div>
@@ -362,6 +445,7 @@ function Gestion() {
                 value={form.porciones}
                 onChange={manejarCambio}
                 disabled={enviando}
+                maxLength={50}
                 required
               />
             </div>
@@ -373,6 +457,7 @@ function Gestion() {
                 name="precio"
                 type="number"
                 min="1"
+                max="10000"
                 step="1"
                 placeholder="85"
                 value={form.precio}
@@ -392,6 +477,7 @@ function Gestion() {
             value={form.detalles}
             onChange={manejarCambio}
             disabled={enviando}
+            maxLength={250}
           />
 
           <div className="gestion-form-botones">
